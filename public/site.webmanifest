@@ -1,0 +1,13 @@
+{
+  "name": "mark-it ai",
+  "short_name": "mark-it ai",
+  "description": "Strategic marketing intelligence, built for better business decisions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B4442",
+  "icons": [
+    { "src": "/app-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/app-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

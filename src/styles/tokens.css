@@ -1,0 +1,115 @@
+/*
+ * mark-it ai design tokens. Single source for color, type, space, radius,
+ * motion and state. Core HEX values come from the approved mark-it ai brand
+ * guidelines; tonal steps are tints and shades of those same values.
+ * Alfie's colors (purple, ear pink, tongue rose) belong to his artwork only and
+ * are deliberately not exposed as interface tokens.
+ */
+:root {
+  /* Core brand (approved) */
+  --mk-deep-teal: #0B4442;
+  --mk-lavender: #C59FF1;
+  --mk-teal: #01A9A3;
+  --mk-aqua: #3EDBD0;
+  --mk-white: #FFFFFF;
+  --mk-mint: #EAF7F5;
+  --mk-slate: #3F5957;
+  --mk-line: #D6E9E6;
+  /* Accessible teal for text and links on light surfaces (approved homepage) */
+  --mk-teal-ink: #147C78;
+
+  /* Tonal families (tints/shades of the approved values) */
+  --mk-teal-50: #EBF8F8; --mk-teal-100: #D6F1F0; --mk-teal-200: #A9E2E0; --mk-teal-300: #6CCDCA;
+  --mk-teal-500: #01A9A3; --mk-teal-700: #037D79; --mk-teal-800: #045D5A;
+  --mk-lavender-50: #FAF7FE; --mk-lavender-100: #F6F0FD; --mk-lavender-200: #EBDEFA; --mk-lavender-300: #DDC7F7;
+  --mk-lavender-500: #C59FF1; --mk-lavender-700: #8276AB;
+  --mk-deep-50: #EBF0F0; --mk-deep-100: #D8E1E1; --mk-deep-200: #ACBFBF; --mk-deep-300: #719391;
+  --mk-deep-500: #0B4442; --mk-deep-700: #093B3A; --mk-deep-800: #083534;
+  --mk-aqua-50: #F0FCFB; --mk-aqua-100: #E0F9F7; --mk-aqua-200: #BDF3EF; --mk-aqua-300: #8FEAE4;
+  --mk-aqua-500: #3EDBD0; --mk-aqua-700: #2A9D96;
+
+  /* Text */
+  --text-strong: var(--mk-deep-teal);
+  --text: #23403E;
+  --text-muted: var(--mk-slate);
+  --text-subtle: #5E7472;
+  --text-on-dark: var(--mk-white);
+  --text-on-dark-muted: #C9DEDB;
+  --text-link: var(--mk-teal-ink);
+
+  /* Surfaces */
+  --surface-page: var(--mk-white);
+  --surface-sunken: #F6FAF9;
+  --surface-mint: var(--mk-mint);
+  --surface-card: var(--mk-white);
+  --surface-brand: var(--mk-deep-teal);
+  --surface-intelligence: var(--mk-lavender-50);
+
+  /* Borders */
+  --border: var(--mk-line);
+  --border-strong: #B9D3CF;
+  --border-on-dark: rgba(255, 255, 255, 0.16);
+
+  /* Interactive */
+  --action: var(--mk-deep-teal);
+  --action-hover: var(--mk-deep-800);
+  --action-text: var(--mk-white);
+  --action-accent: var(--mk-teal-ink);
+  --action-on-dark: var(--mk-aqua);
+  --action-subtle-hover: var(--mk-teal-50);
+  --selected: var(--mk-teal-100);
+  --focus-ring: 0 0 0 3px var(--mk-white), 0 0 0 5px var(--mk-teal-ink);
+  --focus-ring-on-dark: 0 0 0 3px var(--mk-deep-teal), 0 0 0 5px var(--mk-aqua);
+
+  /* Disabled */
+  --disabled-bg: #EEF3F2;
+  --disabled-text: #8A9C9A;
+  --disabled-border: #DCE6E4;
+
+  /* System states. Functional only, never decorative. */
+  --success: #147C78;        --success-bg: var(--mk-teal-50);
+  --warning: #8A5A00;        --warning-bg: #FFF6E0;
+  --error: #B42318;          --error-bg: #FEF0EE;
+  --info: var(--mk-deep-teal); --info-bg: var(--mk-lavender-50);
+
+  /* Data visualization (in this order) */
+  --chart-1: var(--mk-deep-teal);
+  --chart-2: var(--mk-teal);
+  --chart-3: var(--mk-lavender);
+  --chart-4: var(--mk-aqua);
+  --chart-5: var(--mk-deep-300);
+  --chart-baseline: #B9C7C5;
+  --chart-grid: #E4EEEC;
+
+  /* Evidence labels (Section 13: what kind of number is this?) */
+  --evidence-verified: var(--mk-deep-teal);
+  --evidence-benchmark: var(--mk-teal-ink);
+  --evidence-assumption: #6A5A8C;
+  --evidence-illustrative: var(--mk-slate);
+  --evidence-modeled: var(--mk-teal-700);
+
+  /* Type */
+  --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-wordmark: 'Poppins', var(--font-sans);
+  --tracking-tight: -0.015em;
+  --tracking-wordmark: -0.045em;
+  --fs-xs: 0.8125rem; --fs-sm: 0.875rem; --fs-md: 1rem; --fs-lg: 1.125rem; --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem; --fs-display: clamp(2.75rem, 6vw, 4.75rem);
+  --lh-tight: 1.1; --lh-body: 1.6;
+
+  /* Space, radius, shadow */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-xl: 24px; --radius-pill: 999px;
+  --shadow-composer: 0 1px 2px rgba(11, 68, 66, 0.06), 0 12px 32px rgba(11, 68, 66, 0.08);
+  --reading-width: 760px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms; --dur: 220ms; --dur-slow: 420ms;
+  --sparkle-pulse: 1.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
+}
