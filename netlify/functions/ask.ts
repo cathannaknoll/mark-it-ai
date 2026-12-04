@@ -1,7 +1,7 @@
 import type { Config } from '@netlify/functions';
 import { readConfig } from '../../server/config';
 import { resolveSubject } from '../../server/auth';
-import { anthropicProvider } from '../../server/ai/provider';
+import { anthropicProvider, openaiProvider } from '../../server/ai/provider';
 import { BlobsUsageStore } from '../../server/usage/blobs-store';
 import { noKnowledge } from '../../server/retrieval';
 import { noSearch } from '../../server/search';
@@ -16,7 +16,9 @@ export default async (req: Request) => {
     config,
     subject: await resolveSubject(req, config.hashSalt),
     usage: new BlobsUsageStore(),
-    model: config.live && config.apiKey ? anthropicProvider(config.apiKey, config.model) : null,
+    model: config.live && config.apiKey && config.provider
+      ? (config.provider === 'openai' ? openaiProvider : anthropicProvider)(config.apiKey, config.model)
+      : null,
     knowledge: noKnowledge, // replace with the private knowledge retriever (docs/BACKEND-INTEGRATION.md)
     search: noSearch, // replace with the live web search adapter
     analytics: dashboardSink(config.dashboardUrl, config.dashboardToken),
