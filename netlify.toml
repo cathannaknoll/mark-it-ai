@@ -32,3 +32,12 @@
   for = "/brand-guidelines*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/admin*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[functions."ingest-background"]
+  included_files = []
