@@ -68,7 +68,7 @@ export function htmlToText(html: string): { title: string | null; text: string }
 
 async function parsePdf(buf: Uint8Array): Promise<Parsed> {
   const { getDocumentProxy, extractText } = await import('unpdf');
-  const pdf = await getDocumentProxy(new Uint8Array(buf), { isEvalSupported: false });
+  const pdf = await getDocumentProxy(new Uint8Array(buf));
   const { text } = await extractText(pdf, { mergePages: false });
   return finish((text as string[]).map((t, i) => ({ label: `Page ${i + 1}`, text: t })));
 }

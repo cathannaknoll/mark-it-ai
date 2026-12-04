@@ -5,6 +5,7 @@ import { conversations, newId, titleFrom, type Conversation, type Turn } from '.
 import { useHealth } from '../lib/health';
 import { Composer, type ComposerHandle } from '../components/composer/Composer';
 import { AnswerView } from '../components/answer/AnswerView';
+import { track } from '../lib/analytics';
 import { Sidebar } from '../components/workspace/Sidebar';
 import { Sparkle } from '../brand/Sparkle';
 import { AlfieAvatar } from '../brand/Alfie';
@@ -48,6 +49,7 @@ export function Workspace() {
       if (started.current.has(turn.id)) return;
       started.current.add(turn.id);
       if (sample) {
+        track('sample_viewed');
         updateTurn(c.id, turn.id, { state: 'done', answer: turn.question === SAMPLE_QUESTION ? sampleAnswer() : cmoSample() });
         return;
       }
@@ -58,7 +60,9 @@ export function Workspace() {
           { role: 'user' as const, text: t.question },
           { role: 'assistant' as const, text: t.answer!.blocks.map((b) => ('text' in b ? b.text : 'headline' in b ? b.headline : '')).join('\n') },
         ]);
+      track('ask_submitted', { mode: turn.mode });
       const res = await ask({ question: turn.question, mode: turn.mode, conversationId: c.id, history });
+      track('answer_received', { mode: turn.mode, status: res.status });
       if (res.status === 'ok') updateTurn(c.id, turn.id, { state: 'done', answer: res.answer });
       else if (res.status === 'offline') updateTurn(c.id, turn.id, { state: 'offline', message: res.message });
       else if (res.status === 'limited') updateTurn(c.id, turn.id, { state: 'limited', message: res.message });
@@ -143,7 +147,7 @@ export function Workspace() {
                   </div>
                 )}
 
-                {t.state === 'done' && t.answer && <AnswerView answer={t.answer} onAsk={(q) => submit(q, 'standard')} />}
+                {t.state === 'done' && t.answer && <AnswerView answer={t.answer} conversationId={conv?.id} onAsk={(q) => submit(q, 'standard')} />}
 
                 {t.state === 'offline' && (
                   <div className="mk-notice" role="status">

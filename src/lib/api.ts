@@ -31,9 +31,28 @@ export async function getAllowance(): Promise<Allowance | null> {
   }
 }
 
+export interface FeedbackInput {
+  answerId: string;
+  conversationId?: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  reason?: 'inaccurate' | 'not_specific' | 'missing_sources' | 'too_long' | 'other';
+  topic?: string;
+}
+
+/** Ratings only. No answer or question text is sent. */
+export async function sendFeedback(f: FeedbackInput): Promise<boolean> {
+  try {
+    const res = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(f) });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 export interface Health {
   live: boolean;
   research: boolean;
+  knowledge?: boolean;
   accounts: boolean;
   billing: boolean;
 }

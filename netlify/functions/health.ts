@@ -5,7 +5,7 @@ import { readConfig } from '../../server/config';
 export default async () => {
   const c = readConfig();
   return Response.json(
-    { live: c.live, research: c.live && c.research, accounts: false, billing: false },
+    { live: c.live, research: c.live && c.research, knowledge: c.live && c.knowledge, accounts: false, billing: false },
     { headers: { 'Cache-Control': 'no-store' } },
   );
 };
