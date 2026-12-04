@@ -23,7 +23,7 @@ const DEV_LIMITS: Record<Plan, PlanLimits> = {
 export interface ServerConfig {
   /** Master switch. Live answers run only when this is exactly "true" AND a provider key exists. */
   live: boolean;
-  provider: 'anthropic' | null;
+  provider: 'anthropic' | 'openai' | null;
   model: string;
   apiKey: string | null;
   /** Private system instructions. Env only, never committed, never sent to the browser. */
@@ -50,14 +50,17 @@ export function readConfig(env: Record<string, string | undefined> = process.env
       limits = DEV_LIMITS;
     }
   }
-  const apiKey = env.ANTHROPIC_API_KEY || null;
+  const selected = env.ALFIE_PROVIDER || 'anthropic';
+  const provider = selected === 'openai' || selected === 'anthropic' ? selected : null;
+  const apiKey = provider === 'openai' ? env.OPENAI_API_KEY || null :
+    provider === 'anthropic' ? env.ANTHROPIC_API_KEY || null : null;
   return {
     live: env.ALFIE_LIVE === 'true' && Boolean(apiKey) && Boolean(env.ALFIE_SYSTEM_PROMPT),
-    provider: apiKey ? 'anthropic' : null,
-    model: env.ALFIE_MODEL || 'claude-sonnet-5-5',
+    provider: apiKey ? provider : null,
+    model: env.ALFIE_MODEL || (provider === 'openai' ? 'gpt-6.1-terra' : 'claude-sonnet-5-5'),
     apiKey,
     systemPrompt: env.ALFIE_SYSTEM_PROMPT || null,
-    research: env.RESEARCH_ENABLED === 'true' && Boolean(env.SEARCH_PROVIDER),
+    research: false, // No real web search adapter is wired yet.
     searchProvider: env.SEARCH_PROVIDER || null,
     limits,
     hashSalt: env.USAGE_HASH_SALT || 'dev-only-salt',
