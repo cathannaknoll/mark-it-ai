@@ -93,6 +93,10 @@ Supabase Auth email sign-in; the server verifies the JWT on every call and check
 | Variable | Where | Purpose |
 | --- | --- | --- |
 | `SUPABASE_URL` | server | Project URL |
+| `SUPABASE_DB_URL` | server only | Pooled Postgres connection (transaction mode). The same SQL is tested locally with PGlite |
+| `ADMIN_EMAILS` | server | Allowlist; a confirmed sign-in from one becomes an administrator |
+| `ADMIN_REQUIRE_MFA` | server | Require Supabase two-factor (AAL2) for `/admin` |
+| `INGEST_SECRET` | server | Shared secret for the background ingester |
 | `SUPABASE_SERVICE_ROLE_KEY` | server only | Server access; never exposed |
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | browser | Admin sign-in only (RLS denies all table access to anon) |
 | `KNOWLEDGE_ENABLED` | server | `true` to use the knowledge library |
@@ -111,7 +115,7 @@ Supabase Auth email sign-in; the server verifies the JWT on every call and check
 Existing variables are unchanged.
 
 ## 5. Database migrations
-`supabase/migrations/20261204000001_knowledge_engine.sql` creates the extension, enums, tables, indexes, the `match_knowledge` function, RLS policies (enabled on every table, no anon or authenticated policies: only the service role reads or writes), and the `knowledge_gaps_summary` view. `supabase/migrations/20261204000002_benchmarks_search.sql` adds benchmark keyword search.
+`supabase/migrations/20261204000001_knowledge_engine.sql` creates the extension, enums, tables, indexes, the `match_knowledge` function, RLS policies (enabled on every table, no anon or authenticated policies: only the service role reads or writes), and the `knowledge_gaps_summary` view. `supabase/migrations/20261204000002_benchmarks_search.sql` adds benchmark keyword search and the monthly research spend function. `supabase/migrations/20261204000003_storage_bucket.sql` creates the private `knowledge` bucket.
 
 ## 6. Security considerations
 - Service role key only in functions. The browser never talks to tables directly.

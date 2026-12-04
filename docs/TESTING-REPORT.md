@@ -32,3 +32,27 @@ Live model responses and streaming, real source links and research results, auth
 
 ## Homepage refinement (Dec 4, second pass)
 Ported the approved Product-First board into the app: hero label, smaller headline with the lavender underline, Ask Alfie action with Alfie beside it, seven shortcuts, the differentiation section with four capabilities and analytical illustrations, the prompt library with a tonal teal CMO feature, Meet Alfie and a get-started band. Purple interface treatments removed; lavender kept for the mark, spark, underline and the recommendation accent. Rendered previews: `public/brand/screens/`.
+
+## Knowledge engine (branch `feature/knowledge-engine`)
+`npm test`: 69 passing. New coverage, mapped to the acceptance tests in `KNOWLEDGE-ENGINE-PLAN.md`:
+
+| # | Result | Where |
+| --- | --- | --- |
+| A1 Migrations apply on Postgres + pgvector, RLS on every table | Pass | `server/knowledge/migrations.test.ts` (PGlite) |
+| A2 Hybrid search fuses keyword-only and vector-only matches | Pass | same |
+| A3 Pending, rejected, internal-only, failed, deleted and old-version content never returned | Pass | same |
+| A4 PDF, DOCX, PPTX (with speaker notes), XLSX, CSV, TXT extract text | Pass | `server/knowledge/ingest.test.ts` |
+| A5 Dedupe, versioning, approval reset on change, only current version served | Pass | same |
+| A6 URL ingest refuses http, IPs, off-allowlist domains, private DNS, unsafe redirects, oversize bodies | Pass | same |
+| A7 Sanitizer removes emails, phones, amounts, links, references, named terms | Pass | `server/research/research.test.ts` |
+| A8 Invented citations dropped, injected instructions neutralized, web text wrapped as untrusted | Pass | `research.test.ts`, `server/ask.test.ts` |
+| A9 Research refused when the monthly budget is spent; answer says so | Pass | `server/ask.test.ts` |
+| A10 Admin API: 401 without or with a bad token, 403 for non-admins and unconfirmed emails | Pass | `server/admin/admin.test.ts` |
+| A11 Analytics and GA4 parameters carry no question or document text | Pass | `server/ask.test.ts`, `src/lib/analytics.test.ts` |
+| A12 Knowledge gaps recorded for zero-hit and low-rated answers with redacted topics | Pass | `server/ask.test.ts`, `server/feedback.test.ts` |
+
+Rendered checks: answer with provenance labels, impact block, labeled sources and feedback; `/admin` sign-in with `noindex`.
+
+Still to run on a staging deploy (S1 to S4): real Supabase project, uploads through `/admin`, both research providers against live APIs, non-admin access check, GA4 DebugView.
+
+Known limits: topic labels drop capitalized words to avoid names, so some brand-like terms in camel case (for example "LinkedIn") are kept. URL safety resolves DNS before fetching; a host that changes its DNS between check and fetch is mitigated by the allowlist, not eliminated.

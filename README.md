@@ -51,7 +51,8 @@ netlify/functions/   /api/ask, /api/usage, /api/health
 public/brand/        Logo, icon, social and Alfie asset files
 brand/source/        Approved Alfie source SVG
 scripts/             Brand asset generator
-docs/                Architecture, integration, environment, testing report
+docs/                Architecture, integration, environment, testing report, knowledge engine plan
+supabase/migrations/ Postgres + pgvector schema for the knowledge library (tested with PGlite)
 ```
 
 See [docs/BACKEND-INTEGRATION.md](docs/BACKEND-INTEGRATION.md) to connect the model, knowledge and search, and [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) for environment variables.
