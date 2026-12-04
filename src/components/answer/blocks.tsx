@@ -393,6 +393,45 @@ export function Sources({ sources }: { sources: Source[] }) {
   );
 }
 
+export function Questions({ b }: { b: Extract<Block, { type: 'questions' }> }) {
+  return (
+    <section className="mk-block">
+      <h3 className="mk-block__heading mk-block__heading--icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01" /></svg>
+        {b.heading ?? 'First, what I would need to know'}
+      </h3>
+      <ol className="mk-asks">{b.items.map((q, i) => <li key={i}>{q}</li>)}</ol>
+    </section>
+  );
+}
+
+export function KeepStop({ b }: { b: Extract<Block, { type: 'keepStop' }> }) {
+  return (
+    <section className="mk-keepstop">
+      <div className="mk-keepstop__col mk-keepstop__col--stop">
+        <h3 className="mk-block__heading">What I would stop</h3>
+        <ul>{b.stop.map((x, i) => <li key={i}>{x}</li>)}</ul>
+      </div>
+      <div className="mk-keepstop__col mk-keepstop__col--keep">
+        <h3 className="mk-block__heading">What I would protect</h3>
+        <ul>{b.protect.map((x, i) => <li key={i}>{x}</li>)}</ul>
+      </div>
+    </section>
+  );
+}
+
+export function Caveat({ b }: { b: Extract<Block, { type: 'caveat' }> }) {
+  return (
+    <section className="mk-caveat">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z" /><path d="M12 10v4M12 17h.01" /></svg>
+      <div>
+        <h3 className="mk-block__heading">{b.heading ?? 'Where I could be wrong'}</h3>
+        <p>{b.text}</p>
+      </div>
+    </section>
+  );
+}
+
 /** Render any block. Unknown block types are skipped, never shown raw. */
 export function BlockView({ block, sources, onAsk }: { block: Block; sources: Source[]; onAsk?: (q: string) => void }) {
   switch (block.type) {
@@ -409,6 +448,9 @@ export function BlockView({ block, sources, onAsk }: { block: Block; sources: So
     case 'tradeoffs': return <Tradeoffs b={block} />;
     case 'nextSteps': return <NextSteps b={block} />;
     case 'followUps': return <FollowUps b={block} onAsk={onAsk} />;
+    case 'questions': return <Questions b={block} />;
+    case 'keepStop': return <KeepStop b={block} />;
+    case 'caveat': return <Caveat b={block} />;
     default: return null;
   }
 }

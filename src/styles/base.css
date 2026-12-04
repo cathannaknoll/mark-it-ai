@@ -18,7 +18,7 @@ button:disabled { cursor: not-allowed; }
 a { color: var(--text-link); text-underline-offset: 3px; }
 a:hover { color: var(--text-strong); }
 :focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 6px; }
-::selection { background: var(--mk-lavender-200); }
+::selection { background: var(--mk-teal-100); }
 
 .mk-visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -43,7 +43,9 @@ a:hover { color: var(--text-strong); }
 .mk-logo { display: inline-flex; align-items: center; gap: calc(var(--wm) * 0.3); }
 .mk-logo .mk-wordmark { font-size: var(--wm); }
 .mk-logo__text { display: flex; flex-direction: column; gap: calc(var(--wm) * 0.12); padding-top: calc(var(--wm) * 0.25); }
-.mk-logo__tagline { font-family: var(--font-serif); font-style: italic; font-size: calc(var(--wm) * 0.45); line-height: 1; }
+.mk-logo__tagline, .mk-tagline { font-family: var(--font-serif); font-weight: 400; font-style: normal; letter-spacing: var(--tracking-tagline); line-height: 1; }
+.mk-logo__tagline { font-size: calc(var(--wm) * 0.5); }
+.mk-tagline em { font-style: italic; }
 .mk-logo--dark .mk-wordmark { color: var(--mk-white); }
 .mk-logo--dark .mk-wordmark__ai { color: var(--mk-aqua); }
 .mk-logo--dark .mk-logo__tagline { color: var(--mk-white); }
@@ -91,8 +93,8 @@ a:hover { color: var(--text-strong); }
   display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: var(--radius-pill);
   background: var(--mk-teal-50); color: var(--text-strong); font-size: 12px; font-weight: 500; white-space: nowrap;
 }
-.mk-badge--sample { background: var(--mk-lavender-100); color: #5B4A7A; }
-.mk-badge--preview { background: var(--mk-lavender-100); color: #5B4A7A; }
+.mk-badge--sample { background: var(--mk-teal-50); color: var(--mk-teal-ink); border: 1px solid var(--mk-teal-200); }
+.mk-badge--preview { background: var(--mk-teal-50); color: var(--mk-teal-ink); border: 1px solid var(--mk-teal-200); }
 .mk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mk-lavender); display: inline-block; }
 
 .mk-serif-h { font-family: var(--font-serif); font-weight: 400; font-size: var(--fs-2xl); letter-spacing: var(--tracking-tight); line-height: var(--lh-tight); color: var(--text-strong); }

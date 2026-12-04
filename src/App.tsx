@@ -7,6 +7,7 @@ import { NotFound } from './pages/NotFound';
 
 const BrandGuide = lazy(() => import('./pages/BrandGuide'));
 const Account = lazy(() => import('./pages/Account'));
+const Privacy = lazy(() => import('./pages/Privacy'));
 
 export function App() {
   return (
@@ -18,6 +19,7 @@ export function App() {
           <Route path="/app/:id" element={<Workspace />} />
           <Route path="/account" element={<Account />} />
           <Route path="/brand-guidelines" element={<BrandGuide />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

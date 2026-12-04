@@ -5,7 +5,7 @@ Approved sources (do not redraw):
     approved "Logo mark" design board.
   - The wordmark: "mark-it" in Poppins Bold, " ai" in Poppins Medium,
     letter-spacing -4.5%.
-  - The tagline: "Make your mark." in Instrument Serif Italic.
+  - The tagline: "Make your mark." in Instrument Serif Regular, "mark." italic, -4.5% tracking.
   - Alfie: brand/source/alfie.svg, exported from the approved "Alfie · clean"
     design board.
 
@@ -59,6 +59,7 @@ def font(path):
 POP_B = font(FONTS / "poppins/files/poppins-latin-700-normal.woff2")
 POP_M = font(FONTS / "poppins/files/poppins-latin-500-normal.woff2")
 SERIF_I = font(FONTS / "instrument-serif/files/instrument-serif-latin-400-italic.woff2")
+SERIF_R = font(FONTS / "instrument-serif/files/instrument-serif-latin-400-normal.woff2")
 
 
 def text_path(f, text, size, x, y, tracking=0.0):
@@ -90,8 +91,10 @@ def wordmark(size, x, y, base, ai):
 
 
 def tagline(size, x, y, color):
-    d, w = text_path(SERIF_I, "Make your mark.", size, x, y)
-    return f'<path d="{d}" fill="{color}"/>', w
+    """Instrument Serif regular; only "mark." italic; -0.045em tracking."""
+    d1, w1 = text_path(SERIF_R, "Make your ", size, x, y, -0.045)
+    d2, w2 = text_path(SERIF_I, "mark.", size, x + w1, y, -0.045)
+    return f'<path d="{d1} {d2}" fill="{color}"/>', w1 + w2
 
 
 # ---------------------------------------------------------------- lockups

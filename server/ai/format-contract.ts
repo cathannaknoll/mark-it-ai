@@ -20,6 +20,9 @@ Block types:
 - {"type":"roadmap","phases":[{"label":string,"window":string,"milestones":string[],"owner"?:string,"dependsOn"?:string}]}
 - {"type":"tradeoffs","advantages":string[],"limitations":string[],"assumptions":string[],"wouldChangeIf":string[]}
 - {"type":"nextSteps","steps":string[]}
+- {"type":"questions","heading"?:string,"items":string[]}   (what you need to know from the user)
+- {"type":"keepStop","stop":string[],"protect":string[]}
+- {"type":"caveat","heading"?:string,"text":string}   (where the recommendation could be wrong)
 - {"type":"followUps","questions":string[]}
 Figure = {"label":string,"value":number,"unit":"currency"|"percent"|"count"|"ratio"|"months"|"days","period"?:string,"evidence":EvidenceKind,"sourceId"?:string}
 EvidenceKind = "verified"|"benchmark"|"assumption"|"illustrative"|"modeled"|"forecast".

@@ -9,7 +9,7 @@ import { Sidebar } from '../components/workspace/Sidebar';
 import { Sparkle } from '../brand/Sparkle';
 import { AlfieAvatar } from '../brand/Alfie';
 import { Logo } from '../brand/Mark';
-import { sampleAnswer, SAMPLE_QUESTION } from '../fixtures/sample-answer';
+import { cmoSample, CMO_QUESTION, sampleAnswer, SAMPLE_QUESTION } from '../fixtures/sample-answer';
 
 export function Workspace() {
   const { id } = useParams();
@@ -48,7 +48,7 @@ export function Workspace() {
       if (started.current.has(turn.id)) return;
       started.current.add(turn.id);
       if (sample) {
-        updateTurn(c.id, turn.id, { state: 'done', answer: sampleAnswer(turn.question) });
+        updateTurn(c.id, turn.id, { state: 'done', answer: turn.question === SAMPLE_QUESTION ? sampleAnswer() : cmoSample() });
         return;
       }
       const history = c.turns
@@ -150,7 +150,7 @@ export function Workspace() {
                     <p className="mk-notice__t">Alfie isn’t connected in this preview.</p>
                     <p>Your question is saved here, and nothing was sent to a model. Live answers switch on once the model, sources and usage controls are verified.</p>
                     <div className="mk-notice__actions">
-                      <button type="button" className="mk-btn mk-btn--quiet" onClick={() => submit(SAMPLE_QUESTION, 'standard', true)}>
+                      <button type="button" className="mk-btn mk-btn--quiet" onClick={() => submit(CMO_QUESTION, 'standard', true)}>
                         See a sample answer to a different question
                       </button>
                       <button type="button" className="mk-link-btn" onClick={() => retry(t)}>Try again</button>

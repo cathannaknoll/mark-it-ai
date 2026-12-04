@@ -64,6 +64,9 @@ export type Block =
   | { type: 'roadmap'; heading?: string; phases: { label: string; window: string; milestones: string[]; owner?: string; dependsOn?: string }[] }
   | { type: 'tradeoffs'; heading?: string; advantages: string[]; limitations: string[]; assumptions: string[]; wouldChangeIf: string[] }
   | { type: 'nextSteps'; heading?: string; steps: string[] }
+  | { type: 'questions'; heading?: string; items: string[] }
+  | { type: 'keepStop'; stop: string[]; protect: string[] }
+  | { type: 'caveat'; heading?: string; text: string }
   | { type: 'followUps'; questions: string[] };
 
 export interface FunnelInputs {

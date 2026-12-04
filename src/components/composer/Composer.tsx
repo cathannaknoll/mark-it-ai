@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import { EXAMPLE_QUESTIONS } from '../../lib/prompts';
+import { AlfieAvatar } from '../../brand/Alfie';
 
 export interface ComposerHandle {
   focus: () => void;
@@ -41,14 +42,16 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer(
   const [focused, setFocused] = useState(false);
   const [mode, setMode] = useState<'standard' | 'research'>(initialMode);
   const [exampleIdx, setExampleIdx] = useState(0);
+  const [interacted, setInteracted] = useState(false);
   const area = useRef<HTMLTextAreaElement>(null);
   const reduced = usePrefersReducedMotion();
   const id = useId();
-  const rotating = variant === 'hero' && !focused && value === '' && !reduced;
+  const rotating = variant === 'hero' && !focused && !interacted && value === '' && !reduced;
 
   useImperativeHandle(ref, () => ({
     focus: () => area.current?.focus(),
     fill: (text: string) => {
+      setInteracted(true);
       setValue(text);
       requestAnimationFrame(() => {
         const el = area.current;
@@ -61,7 +64,7 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer(
 
   useEffect(() => {
     if (!rotating) return;
-    const t = window.setInterval(() => setExampleIdx((i) => (i + 1) % EXAMPLE_QUESTIONS.length), 3200);
+    const t = window.setInterval(() => setExampleIdx((i) => (i + 1) % EXAMPLE_QUESTIONS.length), 5000);
     return () => window.clearInterval(t);
   }, [rotating]);
 
@@ -77,7 +80,11 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer(
   const canSend = value.trim().length > 0 && !busy;
 
   const send = () => {
-    if (!canSend) return;
+    if (!value.trim()) {
+      area.current?.focus();
+      return;
+    }
+    if (busy) return;
     onSubmit(value.trim(), mode);
     setValue('');
   };
@@ -101,7 +108,10 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer(
         value={value}
         placeholder={placeholder}
         aria-describedby={`${id}-hint`}
-        onFocus={() => setFocused(true)}
+        onFocus={() => {
+          setFocused(true);
+          setInteracted(true);
+        }}
         onBlur={() => setFocused(false)}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => {
@@ -113,29 +123,32 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer(
       />
       <div className="mk-composer__bar">
         <div className="mk-composer__tools">
-          <button
-            type="button"
-            className={`mk-toggle${mode === 'research' ? ' is-on' : ''}`}
-            aria-pressed={mode === 'research'}
-            disabled={!researchAvailable}
-            title={researchAvailable ? 'Research mode searches current sources and uses more of your allowance.' : 'Research mode needs live search, which is not connected yet.'}
-            onClick={() => setMode((m) => (m === 'research' ? 'standard' : 'research'))}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <circle cx="10.5" cy="10.5" r="6.5" />
-              <path d="M15.5 15.5 21 21" />
-            </svg>
-            Research
-          </button>
-          <span id={`${id}-hint`} className="mk-composer__hint">
-            Enter to send · Shift+Enter for a new line
-          </span>
+          {researchAvailable && (
+            <button
+              type="button"
+              className={`mk-toggle${mode === 'research' ? ' is-on' : ''}`}
+              aria-pressed={mode === 'research'}
+              title="Research mode searches current sources and uses more of your allowance."
+              onClick={() => setMode((m) => (m === 'research' ? 'standard' : 'research'))}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="M15.5 15.5 21 21" />
+              </svg>
+              Research mode
+            </button>
+          )}
+          <span id={`${id}-hint`} className="mk-composer__hint">Enter to send · Shift+Enter for a new line</span>
         </div>
-        <button type="submit" className="mk-send" disabled={!canSend} aria-label={busy ? 'Alfie is working' : 'Send'}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 19V5M5 12l7-7 7 7" />
-          </svg>
-        </button>
+        <div className="mk-composer__send">
+          {variant === 'hero' && <AlfieAvatar size={40} ring={false} />}
+          <button type="submit" className={variant === 'hero' ? 'mk-ask' : 'mk-send'} disabled={variant === 'hero' ? busy : !canSend} aria-label={busy ? 'Alfie is working' : variant === 'hero' ? undefined : 'Send'}>
+            {variant === 'hero' && 'Ask Alfie'}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {variant === 'hero' ? <path d="M5 12h14M13 6l6 6-6 6" /> : <path d="M12 19V5M5 12l7-7 7 7" />}
+            </svg>
+          </button>
+        </div>
       </div>
     </form>
   );

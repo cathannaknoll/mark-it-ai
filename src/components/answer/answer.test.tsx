@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { AnswerView } from './AnswerView';
 import { FinancialModel } from './blocks';
-import { sampleAnswer } from '../../fixtures/sample-answer';
+import { cmoSample, sampleAnswer } from '../../fixtures/sample-answer';
 
 describe('AnswerView', () => {
   it('labels the sample answer as not live and shows no sources', () => {
@@ -14,6 +14,16 @@ describe('AnswerView', () => {
     render(<AnswerView answer={sampleAnswer()} onAsk={onAsk} />);
     fireEvent.click(screen.getByRole('button', { name: 'How do I account for brand spend?' }));
     expect(onAsk).toHaveBeenCalledWith('How do I account for brand spend?');
+  });
+});
+
+describe('CMO signature sample', () => {
+  it('renders the approved sections', () => {
+    render(<AnswerView answer={cmoSample()} />);
+    expect(screen.getByText('First, what I would need to know')).toBeInTheDocument();
+    expect(screen.getByText('My first 90 days')).toBeInTheDocument();
+    expect(screen.getByText('What I would stop')).toBeInTheDocument();
+    expect(screen.getByText('Where I could be wrong')).toBeInTheDocument();
   });
 });
 

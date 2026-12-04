@@ -31,8 +31,17 @@ export function Logo({ size = 22, tone = 'light', tagline = false }: { size?: nu
         <span className="mk-wordmark" aria-label="mark-it ai">
           mark-it<span className="mk-wordmark__ai"> ai</span>
         </span>
-        {tagline && <span className="mk-logo__tagline">Make your mark.</span>}
+        {tagline && <Tagline className="mk-logo__tagline" />}
       </span>
     </span>
+  );
+}
+
+/** The signature tagline: Instrument Serif regular, only "mark." in italic, -0.045em tracking. */
+export function Tagline({ className = 'mk-tagline', as: Tag = 'span' }: { className?: string; as?: 'span' | 'p' | 'h1' }) {
+  return (
+    <Tag className={className}>
+      Make your <em>mark.</em>
+    </Tag>
   );
 }

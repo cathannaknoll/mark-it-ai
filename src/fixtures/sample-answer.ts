@@ -97,3 +97,55 @@ export const sampleAnswer = (question = SAMPLE_QUESTION): Answer => ({
     },
   ],
 });
+
+/**
+ * SAMPLE: the approved "Ask Alfie · Signature Answer" board content, used as
+ * the featured CMO prompt's sample while the live model is not connected.
+ * Reasoning only: no research claims, no sources, no figures.
+ */
+export const CMO_QUESTION = 'What would you do if you were my CMO?';
+
+export const cmoSample = (): Answer => ({
+  id: 'sample-cmo',
+  question: CMO_QUESTION,
+  createdAt: new Date().toISOString(),
+  kind: 'sample',
+  sources: [],
+  blocks: [
+    {
+      type: 'recommendation',
+      headline: 'Here is how I would run your marketing if I started on Monday.',
+      rationale: 'Without your company context, this is a general operating plan. Share your plan, targets or analytics and I will make it specific to your business.',
+    },
+    {
+      type: 'questions',
+      items: [
+        'What is the growth target for the next 12 months, and who set it?',
+        'Which customers are most profitable today, and how did you win them?',
+        'What does leadership believe marketing is for: pipeline, brand, retention or all three?',
+      ],
+    },
+    {
+      type: 'roadmap',
+      heading: 'My first 90 days',
+      phases: [
+        { window: 'Days 1 to 30', label: 'Listen', milestones: ['Meet your best customers and the sellers who win most often.', 'Rebuild the funnel from first touch to closed revenue.', 'Audit spend, tools and agencies against outcomes.'] },
+        { window: 'Days 31 to 60', label: 'Focus', milestones: ['Choose two growth bets and one thing to stop.', 'Agree on one definition of pipeline with sales and finance.', 'Set the scorecard leadership reviews every month.'] },
+        { window: 'Days 61 to 90', label: 'Build', milestones: ['Launch the first bet with a clear test and success measure.', 'Fix ownership where work gets stuck between teams.', 'Present the 12-month plan with the CFO in the room.'] },
+      ],
+    },
+    {
+      type: 'keepStop',
+      stop: ['Programs you cannot connect to pipeline after two full sales cycles.', 'Reports nobody uses to make a decision.', 'Channels chosen by habit rather than by where your buyers are.'],
+      protect: ['Whatever your best customers say made them choose you.', 'Brand investments with a long payback but clear evidence.', 'The people who already understand the customer.'],
+    },
+    {
+      type: 'caveat',
+      text: 'This assumes marketing owns a pipeline target. If sales sources most of your revenue, I would spend the first 30 days on account selection and sales enablement instead.',
+    },
+    {
+      type: 'followUps',
+      questions: ['Turn this into a 90-day roadmap', 'Build the leadership scorecard', 'Pressure-test this with my CFO'],
+    },
+  ],
+});

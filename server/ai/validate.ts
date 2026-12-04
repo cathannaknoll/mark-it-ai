@@ -65,6 +65,9 @@ export function validateBlocks(raw: unknown, sources: Source[]): Block[] {
       case 'tradeoffs':
       case 'nextSteps':
       case 'followUps':
+      case 'questions':
+      case 'keepStop':
+      case 'caveat':
         out.push(b as Block); // shape is rendered defensively by the components
         break;
       default:

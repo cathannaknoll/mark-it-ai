@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Logo, Mark } from '../brand/Mark';
+import { Logo, Mark, Tagline } from '../brand/Mark';
 import { Sparkle } from '../brand/Sparkle';
 import { AlfieAvatar, AlfieFigure } from '../brand/Alfie';
 import { Composer } from '../components/composer/Composer';
@@ -15,12 +15,12 @@ import './brand-guide.css';
  */
 
 const SECTIONS: [string, string][] = [
-  ['positioning', 'Positioning'], ['personality', 'Personality'], ['architecture', 'Architecture'], ['logo', 'Logo'],
+  ['positioning', 'Positioning'], ['identities', 'Separate Identities'], ['personality', 'Personality'], ['architecture', 'Architecture'], ['logo', 'Logo'], ['tagline', 'Tagline'],
   ['icons', 'App Icons'], ['color', 'Color'], ['type', 'Typography'], ['iconography', 'Iconography'], ['alfie', 'Alfie'],
   ['illustration', 'Illustration'], ['dataviz', 'Data Visualization'], ['motion', 'Motion'], ['composer', 'Prompt Composer'],
   ['conversation', 'Conversation'], ['answers', 'Answer Components'], ['research', 'Research'], ['navigation', 'Navigation'],
   ['forms', 'Forms and Controls'], ['states', 'States'], ['account', 'Account'], ['responsive', 'Responsive'],
-  ['voice', 'Voice and Tone'], ['responsible', 'Responsible AI'], ['applications', 'Applications'], ['downloads', 'Downloads'],
+  ['homepage', 'Homepage Hierarchy'], ['voice', 'Voice and Tone'], ['accessibility', 'Accessibility'], ['responsible', 'Responsible AI'], ['applications', 'Applications'], ['downloads', 'Downloads'],
 ];
 
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
@@ -109,11 +109,19 @@ export default function BrandGuide() {
           {SECTIONS.map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}
         </nav>
         <main className="bg-main">
-          <Section id="positioning" title="Brand Positioning" intro="mark-it ai is a strategic intelligence workspace for marketers. It connects marketing decisions with commercial outcomes, customer intelligence, credible research and financial accountability.">
+          <Section id="positioning" title="Brand Positioning" intro="mark-it ai is a strategic intelligence platform for marketing and digital product professionals, not another AI copywriting assistant. It connects decisions with commercial outcomes, customer intelligence, credible research and financial accountability.">
             <div className="bg-grid">
               <Rule t="What it is">An advisor, researcher and analyst in one workspace.</Rule>
               <Rule t="What it is not">A copywriting tool or a content generator.</Rule>
               <Rule t="Who it serves">Experienced CMOs and marketers building their strategic skills.</Rule>
+            </div>
+          </Section>
+
+          <Section id="identities" title="Separate Identities" intro="mark-it ai and catherineknoll.com are two separate brands.">
+            <div className="bg-grid">
+              <Rule t="Borrow">Illustration geometry, analytical frameworks, editorial composition and interactive design principles.</Rule>
+              <Rule t="Don’t borrow">The catherineknoll.com logo, its purple-led palette or its page layouts.</Rule>
+              <Rule t="Never">Use catherineknoll.com or Knoll Digital as the product brand.</Rule>
             </div>
           </Section>
 
@@ -165,6 +173,19 @@ export default function BrandGuide() {
             />
           </Section>
 
+          <Section id="tagline" title="Tagline" intro="Instrument Serif, regular weight, only “mark.” in italic, letter-spacing −0.045em. On the homepage the lavender handwritten underline sits under “mark.”">
+            <div className="bg-grid bg-grid--2">
+              <div className="bg-tile bg-tile--dark"><p className="bg-tagline-demo"><Tagline /></p></div>
+              <div className="bg-tile"><p className="bg-tagline-demo bg-tagline-demo--light"><Tagline /></p></div>
+            </div>
+            <DoDont
+              good={<p className="bg-tagline-demo bg-tagline-demo--light"><Tagline /></p>}
+              goodNote="Regular weight, italic only on “mark.”, tight tracking."
+              bad={<p className="bg-tagline-demo bg-tagline-demo--light" style={{ fontWeight: 700, fontStyle: 'italic', letterSpacing: '0.08em' }}>Make your mark.</p>}
+              badNote="Bold, all-italic or loosely tracked."
+            />
+          </Section>
+
           <Section id="icons" title="App Icons and Favicons">
             <div className="bg-icons">
               {[128, 64, 32, 16].map((s) => <img key={s} src="/brand/app-icon.svg" width={s} height={s} alt={`App icon ${s}px`} />)}
@@ -173,7 +194,7 @@ export default function BrandGuide() {
             <p className="bg-note">Rounded square, corner radius 22% of the width. The spark stays at every size.</p>
           </Section>
 
-          <Section id="color" title="Color" intro="Deep Teal anchors the brand. Lavender marks intelligence. Teal and Aqua signal action and progress. Reading surfaces stay white and soft neutral. Alfie’s purple and pink stay in his artwork.">
+          <Section id="color" title="Color" intro="Teal-led. Deep Teal anchors the brand; Teal and Aqua signal action and progress; Mint and White carry reading and analysis. Lavender is reserved for the logo symbol, the four-point spark, the homepage underline and occasional intelligence accents. No purple backgrounds, buttons, text or gradients. Alfie’s purple and pink stay in his artwork.">
             <h3 className="bg-h3">Core</h3>
             <div className="bg-swatches">
               <Swatch name="Deep Teal" hex="#0B4442" role="Brand anchor, primary buttons, headlines" />
@@ -205,7 +226,7 @@ export default function BrandGuide() {
 
           <Section id="type" title="Typography">
             <div className="bg-grid">
-              <div className="bg-type"><p className="bg-serif bg-type__s">Make your mark.</p><p className="bg-rule__t">Instrument Serif</p><p>Editorial headlines, brand statements, the tagline, report covers, featured figures. Regular weight only; never bolded. Not for long workspace text.</p></div>
+              <div className="bg-type"><p className="bg-serif bg-type__s"><Tagline /></p><p className="bg-rule__t">Instrument Serif</p><p>Editorial headlines, brand statements, the tagline, report covers, featured prompts. Regular weight only; never bolded. Not for long workspace text.</p></div>
               <div className="bg-type"><p className="bg-type__s mk-wordmark">mark-it<span className="mk-wordmark__ai"> ai</span></p><p className="bg-rule__t">Poppins</p><p>The wordmark only. Bold “mark-it”, Medium “ai”, −4.5% tracking.</p></div>
               <div className="bg-type"><p className="bg-type__s" style={{ fontWeight: 600 }}>Aa 0123</p><p className="bg-rule__t">Geist</p><p>Interface, answers, inputs, tables, charts, pricing. Numbers use tabular figures so columns line up.</p></div>
             </div>
@@ -267,8 +288,8 @@ export default function BrandGuide() {
           <Section id="composer" title="Prompt Composer">
             <Composer variant="hero" onSubmit={() => undefined} />
             <div className="bg-grid">
-              <Rule t="Behavior">Enter sends, Shift+Enter adds a line. Placeholder questions rotate only while the field is idle, stop on focus or typing, and never send themselves.</Rule>
-              <Rule t="Controls">Show only what works. Research mode and attachments appear disabled with a reason until they are connected.</Rule>
+              <Rule t="Behavior">White composer on Deep Teal. Ask Alfie is the primary action. Enter sends, Shift+Enter adds a line. Placeholder questions rotate every 5 seconds only while the field is idle, stop on focus, typing or selecting a prompt, and never send themselves.</Rule>
+              <Rule t="Controls">Show only what works. Add context, Connect data and Research mode appear only once they are connected.</Rule>
             </div>
           </Section>
 
@@ -331,6 +352,22 @@ export default function BrandGuide() {
             <div className="bg-grid"><Rule t="Mobile first-class">Composer immediately reachable, compact navigation, no horizontal scrolling, tables scroll inside their own box.</Rule><Rule t="Reading width">760 px column for answers on desktop.</Rule></div>
           </Section>
 
+          <Section id="homepage" title="Homepage Hierarchy" intro="The prompt is the product. Nothing goes above the composer except the label, the headline and one supporting line.">
+            <ol className="bg-steps">
+              <li><strong>Experience the product.</strong> AI for Marketing &amp; Digital Product Strategy · Make your mark. · Better questions. Smarter strategies. Measurable growth. · Composer · Suggested prompts.</li>
+              <li><strong>Understand the difference.</strong> AI can write your copy. But can it defend your strategy? · Research it. Challenge it. Model it. Build it. · Four capabilities and their deliverables.</li>
+              <li><strong>Explore what is possible.</strong> What are you working on? · Featured CMO prompt in tonal teal · Strategic prompt library.</li>
+              <li><strong>Meet Alfie.</strong> Original illustration and one short introduction.</li>
+              <li><strong>Get started.</strong> Product-led call to action, account or beta access when available, privacy.</li>
+            </ol>
+            <div className="bg-screens">
+              <figure><img src="/brand/screens/home-desktop.jpg" alt="Homepage on desktop: deep teal hero with the headline, composer and suggested prompts" width={1200} height={750} loading="lazy" /><figcaption>Homepage, desktop</figcaption></figure>
+              <figure className="bg-screens__phone"><img src="/brand/screens/home-mobile.jpg" alt="Homepage on mobile" width={390} height={844} loading="lazy" /><figcaption>Homepage, mobile</figcaption></figure>
+              <figure><img src="/brand/screens/answer-desktop.jpg" alt="Signature answer on desktop with Alfie's avatar, the spark and the recommendation" width={1200} height={750} loading="lazy" /><figcaption>Signature answer, desktop</figcaption></figure>
+              <figure className="bg-screens__phone"><img src="/brand/screens/answer-mobile.jpg" alt="Signature answer on mobile" width={390} height={844} loading="lazy" /><figcaption>Signature answer, mobile</figcaption></figure>
+            </div>
+          </Section>
+
           <Section id="voice" title="Voice and Tone" intro="Commercially intelligent, financially literate, curious, direct, evidence-driven, constructively challenging, approachable, practical.">
             <DoDont
               good={<p className="bg-quote">This plan won’t hit the number: the funnel needs twice your current win rate. Here’s a version that can.</p>}
@@ -338,6 +375,17 @@ export default function BrandGuide() {
               bad={<p className="bg-quote">Great question! This is an amazing plan that will unlock incredible growth!</p>}
               badNote="Praise, hype and clichés."
             />
+          </Section>
+
+          <Section id="accessibility" title="Accessibility">
+            <div className="bg-grid">
+              <Rule t="Contrast">Text at least 4.5:1; large text 3:1. Teal text on white uses Teal Ink (#147C78), never Teal (#01A9A3).</Rule>
+              <Rule t="Keyboard">Everything works with a keyboard. Enter sends, Shift+Enter adds a line. Focus is always visible.</Rule>
+              <Rule t="Motion">Respect reduced motion: no rotating placeholders, no spark animation.</Rule>
+              <Rule t="Labels">Every control has a visible or accessible label. Icon-only buttons have names.</Rule>
+              <Rule t="Targets">Touch targets at least 44 px.</Rule>
+              <Rule t="Meaning">Never rely on color alone: evidence labels use words and line styles.</Rule>
+            </div>
           </Section>
 
           <Section id="responsible" title="Responsible AI">
