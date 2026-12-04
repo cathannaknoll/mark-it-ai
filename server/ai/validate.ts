@@ -49,6 +49,18 @@ export function validateBlocks(raw: unknown, sources: Source[]): Block[] {
         if (metrics.length) out.push({ type: 'scenario', metrics });
         break;
       }
+      case 'impact': {
+        if (!isStr(b.objective) || !isStr(b.financialImpact)) break;
+        const kpis = (Array.isArray(b.kpis) ? b.kpis : [])
+          .filter((k: any) => isStr(k?.name))
+          .map((k: any) => {
+            const sourceId = isStr(k.sourceId) && ids.has(k.sourceId) ? k.sourceId : undefined;
+            const ev = KINDS.has(k.evidence) ? k.evidence : 'assumption';
+            return { name: k.name, target: isStr(k.target) ? k.target : undefined, evidence: ev === 'benchmark' && !sourceId ? 'assumption' : ev, sourceId };
+          });
+        out.push({ type: 'impact', heading: isStr(b.heading) ? b.heading : undefined, objective: b.objective, financialImpact: b.financialImpact, priority: ['now', 'next', 'later'].includes(b.priority) ? b.priority : 'next', kpis, sourceIds: cites(b.sourceIds) });
+        break;
+      }
       case 'financialModel': {
         const i = b.inputs ?? {};
         const keys = ['budget', 'costPerLead', 'leadToOpportunity', 'winRate', 'averageDealValue', 'contributionMargin'] as const;

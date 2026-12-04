@@ -18,6 +18,11 @@ export interface UsageEvent {
   outputTokens?: number;
   cachedTokens?: number;
   searchCalls?: number;
+  conversationId?: string;
+  knowledgeHits?: number;
+  citations?: number;
+  researchCostUsd?: number | null;
+  rating?: number;
   estimatedCostUsd?: number | null;
   costIsEstimate?: true;
 }

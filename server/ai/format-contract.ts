@@ -24,8 +24,10 @@ Block types:
 - {"type":"keepStop","stop":string[],"protect":string[]}
 - {"type":"caveat","heading"?:string,"text":string}   (where the recommendation could be wrong)
 - {"type":"followUps","questions":string[]}
+- {"type":"impact","objective":string,"financialImpact":string,"priority":"now"|"next"|"later","kpis":[{"name":string,"target"?:string,"evidence":EvidenceKind,"sourceId"?:string}],"sourceIds"?:string[]}   (ties the recommendation to the business objective, financial impact, execution priority and KPIs)
 Figure = {"label":string,"value":number,"unit":"currency"|"percent"|"count"|"ratio"|"months"|"days","period"?:string,"evidence":EvidenceKind,"sourceId"?:string}
 EvidenceKind = "verified"|"benchmark"|"assumption"|"illustrative"|"modeled"|"forecast".
-Rules: cite only source ids listed in CONTEXT. A "benchmark" figure must carry a sourceId. Never invent sources, URLs, studies or numbers.
+Evidence: CONTEXT may hold STORED KNOWLEDGE (approved library and benchmarks) and LIVE RESEARCH (web results retrieved for this question). Check stored knowledge first. Use it and live research as evidence, cite it, and connect it to the user's objective, financial impact, execution priority and KPIs. Anything not in CONTEXT is your reasoning: say so, and label numbers as assumption, illustrative, modeled or forecast, never as benchmark or verified.
+Rules: cite only source ids listed in CONTEXT. A "benchmark" figure must carry a sourceId. Never invent sources, URLs, studies, statistics or citations. If the evidence is thin, say so in a caveat.
 Do not compute model outputs yourself; supply inputs and the interface calculates. Percent values are fractions (0.25 = 25%).
 `.trim();

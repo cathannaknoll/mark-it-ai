@@ -3,6 +3,7 @@ import type { Block, EvidenceKind, Figure, FunnelInputs, Source } from '../../..
 import { computeFunnel, change } from '../../../shared/models/funnel';
 import { EVIDENCE_LABEL, formatChange, formatFigure } from '../../lib/format';
 import { Sparkle } from '../../brand/Sparkle';
+import { track } from '../../lib/analytics';
 
 /* ------------------------------------------------------------------ shared bits */
 
@@ -372,8 +373,14 @@ export function Sources({ sources }: { sources: Source[] }) {
           <li key={s.id} id={`src-${s.id}`}>
             <span className="mk-sources__n">{i + 1}</span>
             <span>
-              <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>
-              <span className="mk-meta"> · {s.publisher} · {s.published}{s.origin === 'web' ? ' · Web' : s.origin === 'library' ? ' · Knowledge library' : ' · Your file'}</span>
+              <span className={`mk-origin mk-origin--${s.origin}`}>{ORIGIN_LABEL[s.origin]}</span>{' '}
+              {/^https?:\/\//.test(s.url) ? (
+                <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" onClick={() => track('citation_click', { domain: domainOf(s.url), origin: s.origin })}>{s.title}</a>
+              ) : (
+                <span className="mk-sources__title">{s.title}</span>
+              )}
+              <span className="mk-meta"> · {s.publisher} · {s.published === 'undated' ? 'Undated' : s.published}</span>
+              {s.excerpt && <span className="mk-sources__excerpt">“{s.excerpt}”</span>}
               {s.context && (
                 <span className="mk-meta mk-sources__ctx">
                   {Object.entries(s.context).filter(([, v]) => v).map(([k, v]) => `${k === 'companySize' ? 'company size' : k}: ${v}`).join(' · ')}
@@ -420,6 +427,41 @@ export function KeepStop({ b }: { b: Extract<Block, { type: 'keepStop' }> }) {
   );
 }
 
+const PRIORITY: Record<'now' | 'next' | 'later', string> = { now: 'Do now', next: 'Do next', later: 'Later' };
+
+export function Impact({ b, sources }: { b: Extract<Block, { type: 'impact' }>; sources: Source[] }) {
+  return (
+    <section className="mk-block mk-impact" aria-label="Business impact">
+      <BlockHeading>{b.heading ?? 'Why it matters to the business'}</BlockHeading>
+      <dl className="mk-impact__grid">
+        <div><dt>Objective</dt><dd>{b.objective}<Cite ids={b.sourceIds} sources={sources} /></dd></div>
+        <div><dt>Financial impact</dt><dd>{b.financialImpact}</dd></div>
+        <div><dt>Priority</dt><dd><span className={`mk-priority mk-priority--${b.priority}`}>{PRIORITY[b.priority]}</span></dd></div>
+      </dl>
+      {b.kpis.length > 0 && (
+        <table className="mk-impact__kpis">
+          <thead><tr><th scope="col">KPI</th><th scope="col">Target</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            {b.kpis.map((k, i) => (
+              <tr key={i}>
+                <td>{k.name}</td>
+                <td>{k.target ?? 'To set'}</td>
+                <td><EvidenceTag kind={k.evidence} /><Cite ids={k.sourceId ? [k.sourceId] : undefined} sources={sources} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
+}
+
+const ORIGIN_LABEL: Record<Source['origin'], string> = { web: 'Live research', library: 'Stored knowledge', user: 'Your file' };
+
+function domainOf(url: string) {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
+}
+
 export function Caveat({ b }: { b: Extract<Block, { type: 'caveat' }> }) {
   return (
     <section className="mk-caveat">
@@ -451,6 +493,7 @@ export function BlockView({ block, sources, onAsk }: { block: Block; sources: So
     case 'questions': return <Questions b={block} />;
     case 'keepStop': return <KeepStop b={block} />;
     case 'caveat': return <Caveat b={block} />;
+    case 'impact': return <Impact b={block} sources={sources} />;
     default: return null;
   }
 }

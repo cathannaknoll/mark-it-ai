@@ -59,9 +59,9 @@ a:hover { color: var(--text-strong); }
   .mk-sparkle--working, .mk-sparkle--arrive { animation: none; }
 }
 
-.mk-avatar { display: inline-block; flex: none; border-radius: 50%; overflow: hidden; background: var(--mk-white); }
-.mk-avatar img { width: 100%; height: 118%; object-fit: cover; object-position: 50% 8%; }
-.mk-avatar--ring { box-shadow: 0 0 0 1px var(--border); }
+.mk-avatar { display: inline-block; flex: none; }
+/* Whole Alfie, ears to collar tag, as on catherineknoll.com. Never cropped to a circle. */
+.mk-avatar img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 /* Controls */
 .mk-btn {

@@ -67,6 +67,7 @@ export type Block =
   | { type: 'questions'; heading?: string; items: string[] }
   | { type: 'keepStop'; stop: string[]; protect: string[] }
   | { type: 'caveat'; heading?: string; text: string }
+  | { type: 'impact'; heading?: string; objective: string; financialImpact: string; priority: 'now' | 'next' | 'later'; kpis: { name: string; target?: string; evidence: EvidenceKind; sourceId?: string }[]; sourceIds?: string[] }
   | { type: 'followUps'; questions: string[] };
 
 export interface FunnelInputs {
@@ -87,6 +88,19 @@ export interface Answer {
   blocks: Block[];
   sources: Source[];
   usage?: { inputTokens?: number; outputTokens?: number; model?: string };
+  /** Where the evidence came from, so the interface can label it. */
+  provenance?: Provenance;
+  /** Redacted topic label (no names or figures), used for feedback and knowledge-gap tracking. */
+  topic?: string;
+}
+
+export interface Provenance {
+  /** Passages and benchmarks retrieved from the approved knowledge library. */
+  knowledgeHits: number;
+  /** Live web searches run for this answer (research mode). */
+  webSearches: number;
+  /** True when live research was asked for but was not available (budget or provider). */
+  researchUnavailable?: boolean;
 }
 
 /** Server responses for POST /api/ask */

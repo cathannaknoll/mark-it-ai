@@ -9,15 +9,21 @@ Everything below plugs into `netlify/functions/ask.ts`. Each step can be tested 
 - Switch on with `ALFIE_LIVE=true` only after usage limits (step 4) are configured. Do not launch an unrestricted public endpoint.
 - Streaming: the current function returns one JSON response. To stream, emit blocks as they validate (server-sent events) and render them progressively; the sparkle already marks the start of the answer.
 
-## 2. Private knowledge retrieval (RAG)
-- Implement `KnowledgeRetriever` and `Ingestor` from `server/retrieval/index.ts` against the private library (vector store of your choice).
-- Every `KnowledgeDocument` needs `usageApproval`. Do not ingest Gartner subscription research, proprietary analyst frameworks, confidential employer documents or other restricted content without authorization.
-- Return only the top passages for each question. Each passage carries a full `Source` (publisher, date, URL, context) so citations resolve.
+## 2. Knowledge library (built on `feature/knowledge-engine`)
+See `docs/KNOWLEDGE-ENGINE-PLAN.md` for the full design. Setup:
+1. Create a Supabase project. Enable two-factor for administrators if `ADMIN_REQUIRE_MFA=true`.
+2. Apply `supabase/migrations/*.sql` in order (`supabase db push`, or paste into the SQL editor).
+3. In Supabase Auth, turn off public sign-ups and invite the administrator addresses. Set `ADMIN_EMAILS` to the same list.
+4. Set the variables in `docs/ENVIRONMENT.md` (knowledge library and knowledge center sections), then `KNOWLEDGE_ENABLED=true`.
+5. Sign in at `/admin`, add sources, approve them. Only approved, indexed, commercially usable content is retrievable; the database enforces this.
+- Code: `server/knowledge/` (parsers, chunking, dedupe, versioning, URL safety, hybrid retriever, events), `server/admin/` (auth, routes, storage), `netlify/functions/admin.ts`, `ingest-background.ts`, `ingest-sweep.ts`.
+- Do not ingest Gartner subscription research, proprietary analyst frameworks, confidential employer documents or other restricted content without written authorization.
 
-## 3. Live web search (research mode)
-- Implement `WebSearch` in `server/search/index.ts`. Map results to `Source` with real URLs and publication dates.
-- Set `SEARCH_PROVIDER`, `SEARCH_API_KEY`, `RESEARCH_ENABLED=true`. Research usage is counted separately.
-- Show progress messages only for steps that really run (for example, emit "Searching current sources" when the search call starts).
+## 3. Live web research
+- Providers: `server/research/anthropic.ts` (Messages API, `web_search_20260318`) and `server/research/openai.ts` (Responses API, `web_search`). Choose with `RESEARCH_PROVIDER`.
+- The research call only sees a sanitized, generic brief written by a planner step. Customer details never reach a search engine.
+- Web text is wrapped as untrusted data, and only citations that match real search results survive.
+- Budgets: `RESEARCH_MAX_SEARCHES` per request, `researchPerMonth` per plan, `RESEARCH_MONTHLY_BUDGET_USD` overall.
 
 ## 4. Usage and limits
 - Allowances: `USAGE_LIMITS_JSON` per plan (requests per month, research per month, requests per minute, input size, output tokens). Placeholders are for development only; real allowances need approval.
