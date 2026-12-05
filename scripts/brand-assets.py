@@ -164,7 +164,7 @@ write("app-icon.svg", app_icon(512), [("app-icon-512.png", 512), ("app-icon-192.
 write("app-icon-light.svg", app_icon(512, bg=WHITE, border="#D6E9E6"))
 write("og-image.svg", og_image(), [("og-image.png", 1200)])
 alfie = (ROOT / "brand/source/alfie.svg").read_text()
-write("alfie.svg", alfie, [("alfie-512.png", 512)])
+write("alfie.svg", alfie, [("alfie-128.png", 128), ("alfie-256.png", 256), ("alfie-512.png", 512)])
 (ROOT / "public/favicon.svg").write_text(app_icon(64))
 for f in ["apple-touch-icon.png", "app-icon-192.png", "app-icon-512.png", "og-image.png"]:
     (ROOT / "public" / f).write_bytes((OUT / f).read_bytes())
