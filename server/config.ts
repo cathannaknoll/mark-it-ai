@@ -89,7 +89,7 @@ export function readConfig(env: Record<string, string | undefined> = process.env
     researchBlockedDomains: env.RESEARCH_ALLOWED_DOMAINS ? [] : list(env.RESEARCH_BLOCKED_DOMAINS),
     knowledge: env.KNOWLEDGE_ENABLED === 'true' && Boolean(env.SUPABASE_DB_URL),
     supabaseUrl: env.SUPABASE_URL || null,
-    supabaseServiceKey: env.SUPABASE_SERVICE_ROLE_KEY || null,
+    supabaseServiceKey: env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY || null,
     databaseUrl: env.SUPABASE_DB_URL || null,
     embeddingModel: env.EMBEDDING_MODEL || 'text-embedding-3-small',
     urlIngestAllowedDomains: list(env.URL_INGEST_ALLOWED_DOMAINS),

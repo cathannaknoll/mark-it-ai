@@ -10,7 +10,8 @@ import './admin.css';
  */
 
 const SB_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const SB_ANON = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+// Publishable key (sb_publishable_...) or the legacy anon key. Never a secret key.
+const SB_ANON = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY) as string | undefined;
 const BUCKET = 'knowledge';
 
 type Rights = 'public' | 'licensed_commercial' | 'internal_only' | 'restricted';

@@ -6,6 +6,7 @@ import {
 } from '../knowledge/pipeline';
 import { checkUrl, UrlRefused, type Resolver } from '../knowledge/url';
 import { authenticateAdmin, type TokenVerifier } from './auth';
+import { checkConfig, readiness } from '../config-check';
 import type { FileStorage } from './storage';
 
 export interface AdminDeps {
@@ -65,6 +66,11 @@ export async function handleAdmin(req: Request, d: AdminDeps): Promise<Res> {
   try {
     // GET /me
     if (parts[0] === 'me') return ok({ email: admin.email, role: admin.role });
+    // GET /config: readiness by variable name and format. Never returns values.
+    if (parts[0] === 'config' && req.method === 'GET') {
+      const items = checkConfig();
+      return ok({ ...readiness(items), items });
+    }
 
     if (parts[0] === 'documents') {
       const id = parts[1];
