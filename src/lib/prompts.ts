@@ -30,23 +30,24 @@ export const STARTERS: Starter[] = [
   { id: 'challenge', label: 'Challenge my thinking', prompt: 'Challenge my thinking on ' },
 ];
 
-export interface LibraryPrompt { id: string; category: string; question: string }
+export interface LibraryPrompt {
+  icon: string; id: string; category: string; question: string }
 
 /** The strategic prompt library (homepage section three). Selecting one fills the composer. */
 export const PROMPT_LIBRARY: LibraryPrompt[] = [
-  { id: 'rev', category: 'Marketing investment', question: 'Why isn’t my marketing investment translating into revenue?' },
-  { id: 'accountable', category: 'Revenue accountability', question: 'How do I make marketing accountable for revenue, not leads?' },
-  { id: 'gtm', category: 'Go-to-market', question: 'Challenge my go-to-market strategy.' },
-  { id: 'comp', category: 'Competitive intelligence', question: 'Research my competitors and identify white space.' },
-  { id: 'funnel', category: 'Funnel', question: 'Where am I losing customers in my funnel?' },
-  { id: 'cfo', category: 'Business case', question: 'Build a business case my CFO will approve.' },
-  { id: 'stop', category: 'Budget', question: 'What should I stop spending money on?' },
-  { id: 'product', category: 'Digital product', question: 'What should I prioritize on my digital product roadmap?' },
-  { id: 'plg', category: 'Product-led growth', question: 'Should I invest in product-led growth, and what would it take?' },
-  { id: 'adoption', category: 'Customer adoption', question: 'Why aren’t new customers adopting my product?' },
-  { id: 'clv', category: 'Customer lifetime value', question: 'How do I increase customer lifetime value without discounting?' },
-  { id: 'org', category: 'Operating model', question: 'Is my marketing organization structured for growth?' },
-  { id: 'ai', category: 'AI investment', question: 'How do I evaluate the return on AI in my marketing team?' },
-  { id: 'dash', category: 'Analytics', question: 'Tell me what my dashboard isn’t telling me.' },
-  { id: 'roadmap90', category: 'Leadership', question: 'Build my first 90-day CMO roadmap.' },
+  { id: 'rev', icon: 'trend', category: 'Marketing investment', question: 'Why isn’t my marketing investment translating into revenue?' },
+  { id: 'accountable', icon: 'target', category: 'Revenue accountability', question: 'How do I make marketing accountable for revenue, not leads?' },
+  { id: 'gtm', icon: 'flag', category: 'Go-to-market', question: 'Challenge my go-to-market strategy.' },
+  { id: 'comp', icon: 'research', category: 'Competitive intelligence', question: 'Research my competitors and identify white space.' },
+  { id: 'funnel', icon: 'funnel', category: 'Funnel', question: 'Where am I losing customers in my funnel?' },
+  { id: 'cfo', icon: 'briefcase', category: 'Business case', question: 'Build a business case my CFO will approve.' },
+  { id: 'stop', icon: 'wallet', category: 'Budget', question: 'What should I stop spending money on?' },
+  { id: 'product', icon: 'layout', category: 'Digital product', question: 'What should I prioritize on my digital product roadmap?' },
+  { id: 'plg', icon: 'growth', category: 'Product-led growth', question: 'Should I invest in product-led growth, and what would it take?' },
+  { id: 'adoption', icon: 'users', category: 'Customer adoption', question: 'Why aren’t new customers adopting my product?' },
+  { id: 'clv', icon: 'heart', category: 'Customer lifetime value', question: 'How do I increase customer lifetime value without discounting?' },
+  { id: 'org', icon: 'org', category: 'Operating model', question: 'Is my marketing organization structured for growth?' },
+  { id: 'ai', icon: 'spark', category: 'AI investment', question: 'How do I evaluate the return on AI in my marketing team?' },
+  { id: 'dash', icon: 'gauge', category: 'Analytics', question: 'Tell me what my dashboard isn’t telling me.' },
+  { id: 'roadmap90', icon: 'calendar', category: 'Leadership', question: 'Build my first 90-day CMO roadmap.' },
 ];

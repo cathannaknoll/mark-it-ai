@@ -4,7 +4,7 @@ import { Logo } from '../brand/Mark';
 import { AlfieFigure } from '../brand/Alfie';
 import { Sparkle } from '../brand/Sparkle';
 import { Composer, type ComposerHandle } from '../components/composer/Composer';
-import { BuildArt, ChallengeArt, ModelArt, ProgressionPath, ResearchArt } from '../components/home/Illustrations';
+import { Icon } from '../components/home/Icons';
 import { PROMPT_LIBRARY, STARTERS } from '../lib/prompts';
 import { conversations, newId, titleFrom } from '../lib/conversations';
 import { useHealth } from '../lib/health';
@@ -26,28 +26,28 @@ const CAPABILITIES = [
     title: 'Research with confidence',
     text: 'Understand markets, competitors, customer needs and growth opportunities through relevant research and evidence.',
     deliverables: ['Market assessments', 'Competitive intelligence', 'Customer segmentation', 'Research briefs', 'Industry benchmarks'],
-    Art: ResearchArt,
+    icon: 'research',
   },
   {
     verb: 'Challenge it.',
     title: 'Build better strategies',
     text: 'Evaluate your assumptions, identify strategic alternatives and decide where to focus your effort.',
     deliverables: ['Marketing strategies', 'Go-to-market plans', 'Positioning frameworks', 'Digital product roadmaps', 'Product-led growth strategies'],
-    Art: ChallengeArt,
+    icon: 'challenge',
   },
   {
     verb: 'Model it.',
     title: 'Make the numbers work',
     text: 'Understand the commercial and financial implications of your decisions before you make them.',
     deliverables: ['Marketing ROI models', 'Budget allocation scenarios', 'Customer acquisition economics', 'Customer lifetime value models', 'Commercial business cases'],
-    Art: ModelArt,
+    icon: 'model',
   },
   {
     verb: 'Build it.',
     title: 'Turn thinking into action',
     text: 'Translate strategic recommendations into practical execution plans your team can run.',
     deliverables: ['90-day plans', 'Implementation roadmaps', 'Operating models', 'Measurement frameworks', 'Prioritization plans'],
-    Art: BuildArt,
+    icon: 'build',
   },
 ];
 
@@ -146,31 +146,23 @@ export function Home() {
             </div>
           </div>
 
-          <div className="mk-progression">
-            <ProgressionPath />
-            <ol className="mk-progression__steps">
-              {CAPABILITIES.map((c, i) => (
-                <li key={c.verb} className={`mk-progression__step mk-progression__step--${i + 1}`}>
-                  <span className="mk-progression__bar" aria-hidden="true" />
-                  <span className="mk-progression__verb">{c.verb}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="mk-caps">
-            {CAPABILITIES.map(({ verb, title, text, deliverables, Art }) => (
-              <article key={verb} className="mk-cap">
-                <Art />
-                <p className="mk-cap__verb">{verb}</p>
-                <h3 className="mk-cap__title">{title}</h3>
-                <p className="mk-cap__text">{text}</p>
-                <ul className="mk-cap__list" aria-label={`${title}: example deliverables`}>
-                  {deliverables.map((d) => <li key={d}>{d}</li>)}
-                </ul>
-              </article>
+          <ol className="mk-steps" aria-label="How Alfie works">
+            {CAPABILITIES.map(({ verb, title, text, deliverables, icon }, i) => (
+              <li key={verb} className={`mk-step mk-step--${i + 1}`}>
+                <span className="mk-step__bar" aria-hidden="true" />
+                <span className="mk-step__icon" aria-hidden="true"><Icon name={icon} size={34} stroke={1.7} /></span>
+                <article className="mk-step__card">
+                  <p className="mk-step__verb">{verb}</p>
+                  <h3 className="mk-step__title">{title}</h3>
+                  <p className="mk-step__text">{text}</p>
+                  <ul className="mk-step__list" aria-label={`${title}: example deliverables`}>
+                    {deliverables.map((d) => <li key={d}>{d}</li>)}
+                  </ul>
+                </article>
+                <span className="mk-step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
         {/* Section three: explore what is possible */}
@@ -197,6 +189,7 @@ export function Home() {
           <div className="mk-prompts">
             {PROMPT_LIBRARY.map((p) => (
               <button key={p.id} type="button" className="mk-prompt" onClick={() => fillFromLibrary(p.question)}>
+                <span className="mk-prompt__icon" aria-hidden="true"><Icon name={p.icon} size={22} /></span>
                 <span className="mk-prompt__cat">{p.category}</span>
                 <span className="mk-prompt__q">{p.question}</span>
                 <span className="mk-prompt__use">Use this prompt <Arrow /></span>
