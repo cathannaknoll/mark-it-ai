@@ -151,7 +151,7 @@ export function Home() {
             <ol className="mk-progression__steps">
               {CAPABILITIES.map((c, i) => (
                 <li key={c.verb} className={`mk-progression__step mk-progression__step--${i + 1}`}>
-                  <span className="mk-progression__bar" aria-hidden="true" />
+                  <span className="mk-progression__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <span className="mk-progression__verb">{c.verb}</span>
                 </li>
               ))}
