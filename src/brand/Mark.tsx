@@ -18,7 +18,7 @@ export function Mark({ size = 32, title = 'mark-it ai', spark = true, className 
     >
       <rect x="133" y="225" width="116" height="395" rx="58" fill="#C59FF1" transform="rotate(-25 191 422.5)" />
       <rect x="296" y="202" width="130" height="414" rx="65" fill="#01A9A3" transform="rotate(40 361 409)" />
-      {spark && <path d="M33 -4l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#C59FF1" transform="translate(468 92) scale(13) translate(-28 4)" />}
+      {spark && <path d="M33 -4l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#C59FF1" transform="translate(527 112) scale(13) translate(-28 4)" />}
     </svg>
   );
 }
