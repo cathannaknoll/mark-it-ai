@@ -37,16 +37,17 @@
 .mk-progression__path { position: absolute; left: 0; right: 0; top: 50%; width: 100%; height: 70px; transform: translateY(-50%); }
 .mk-progression__steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .mk-progression__step { display: flex; align-items: center; justify-content: center; gap: 12px; }
-.mk-progression__bar { width: 16px; height: 44px; border-radius: 8px; transform: rotate(28deg); background: var(--mk-teal); box-shadow: 0 0 0 6px var(--mk-white); }
-.mk-progression__step--1 .mk-progression__bar { background: var(--mk-teal-200); }
-.mk-progression__step--2 .mk-progression__bar { background: var(--mk-teal-300); }
-.mk-progression__step--3 .mk-progression__bar { background: var(--mk-teal); }
-.mk-progression__step--4 .mk-progression__bar { background: var(--mk-deep-teal); }
+.mk-progression__num { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; font-family: var(--font-serif); font-size: 1.45rem; letter-spacing: -0.04em; line-height: 1; color: var(--mk-deep-teal); box-shadow: 0 0 0 6px var(--mk-white); }
+.mk-progression__step--1 .mk-progression__num { background: var(--mk-teal-200); }
+.mk-progression__step--2 .mk-progression__num { background: var(--mk-teal-300); }
+.mk-progression__step--3 .mk-progression__num { background: var(--mk-teal); color: var(--mk-white); }
+.mk-progression__step--4 .mk-progression__num { background: var(--mk-deep-teal); color: var(--mk-white); }
 .mk-progression__verb { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.02em; color: var(--text-strong); background: var(--mk-white); padding: 0 6px; font-style: italic; }
 .mk-caps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--border); }
 .mk-cap { padding: 28px 24px 8px; display: grid; gap: 10px; align-content: start; border-left: 1px solid var(--border); }
 .mk-cap:first-child { border-left: 0; padding-left: 0; }
-.mk-art { width: 100%; max-width: 220px; height: auto; margin-bottom: 6px; }
+.mk-art { width: 100%; max-width: 240px; height: auto; margin-bottom: 6px; overflow: visible; }
+@media (min-width: 1101px) { .mk-art { width: 240px; } }
 .mk-cap__verb { font-size: var(--fs-xs); font-weight: 600; color: var(--mk-teal-ink); }
 .mk-cap__title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text-strong); }
 .mk-cap__text { color: var(--text-muted); font-size: var(--fs-sm); }
